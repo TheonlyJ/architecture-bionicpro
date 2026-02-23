@@ -6,14 +6,21 @@ import ReportPage from './components/ReportPage';
 const keycloakConfig: KeycloakConfig = {
   url: process.env.REACT_APP_KEYCLOAK_URL,
   realm: process.env.REACT_APP_KEYCLOAK_REALM||"",
-  clientId: process.env.REACT_APP_KEYCLOAK_CLIENT_ID||""
+  clientId: process.env.REACT_APP_KEYCLOAK_CLIENT_ID||"",
 };
 
 const keycloak = new Keycloak(keycloakConfig);
 
 const App: React.FC = () => {
   return (
-    <ReactKeycloakProvider authClient={keycloak}>
+    <ReactKeycloakProvider
+        authClient={keycloak}
+        initOptions={{
+            //onLoad: 'login-required',
+            flow: 'standard',
+            pkceMethod: 'S256',
+            responseMode: 'query',
+  }}>
       <div className="App">
         <ReportPage />
       </div>
