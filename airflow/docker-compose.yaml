@@ -29,6 +29,8 @@ x-airflow-common: &airflow-common
 services:
   postgres:
     image: postgres:16.0
+    ports:
+      - "5434:5432"
     volumes:
       - ./db/init-db.sql:/docker-entrypoint-initdb.d/db.sql
     environment:
@@ -51,6 +53,24 @@ services:
     restart: always
     networks:
       - dag_sample
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    container_name: clickhouse
+    ports:
+      - "8123:8123"   # HTTP interface
+      - "9000:9000"   # Native client interface
+    environment:
+      CLICKHOUSE_USER: admin
+      CLICKHOUSE_PASSWORD: admin
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    networks:
+      - dag_sample
+
 
   airflow-webserver:
     <<: *airflow-common
