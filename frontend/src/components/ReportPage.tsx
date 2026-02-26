@@ -21,7 +21,13 @@ const ReportPage: React.FC = () => {
           'Authorization': `Bearer ${keycloak.token}`
         }
       });
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
 
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "report.json";
+      a.click();
       
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
